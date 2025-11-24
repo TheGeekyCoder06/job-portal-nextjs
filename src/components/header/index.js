@@ -8,6 +8,8 @@ import {
   Home,
   LogIn,
   UserPlus,
+  Briefcase,
+  Crown,
 } from "lucide-react";
 import {
   Sheet,
@@ -17,14 +19,18 @@ import {
 } from "@/components/ui/sheet";
 import { Button } from "@/components/ui/button";
 import clsx from "clsx";
+import { UserButton, SignOutButton } from "@clerk/nextjs";
 
-export default function Header() {
+export default function Header({ user }) {
   const pathname = usePathname();
 
   const menuItems = [
     { label: "Home", href: "/", icon: Home, show: true },
-    { label: "Login", href: "/sign-in", icon: LogIn, show: true },
-    { label: "Register", href: "/sign-up", icon: UserPlus, show: true },
+    { label: "Login", href: "/sign-in", icon: LogIn, show: !user },
+    { label: "Register", href: "/sign-up", icon: UserPlus, show: !user },
+    { label: "Jobs", href: "/jobs", icon: Briefcase, show: !!user },
+    { label: "Membership", href: "/membership", icon: Crown, show: !!user },
+    { label: "Account", href: "/account", icon: UserRound, show: !!user },
   ];
 
   return (
@@ -47,7 +53,7 @@ export default function Header() {
           {/* Mobile Drawer Menu */}
           <SheetContent
             side="left"
-            className="w-72 p-6 bg-white border-r shadow-lg transition-transform duration-300 data-[state=open]:animate-slideIn data-[state=closed]:animate-slideOut"
+            className="w-72 p-6 bg-white flex flex-col justify-between border-r shadow-lg transition-transform duration-300 data-[state=open]:animate-slideIn data-[state=closed]:animate-slideOut"
           >
             <div className="flex flex-col space-y-6 mt-8">
               <h2 className="text-2xl font-semibold tracking-tight">Menu</h2>
@@ -63,10 +69,10 @@ export default function Header() {
                           href={item.href}
                           className={clsx(
                             "flex items-center gap-3 px-4 py-3 rounded-lg text-lg font-medium hover:bg-zinc-100 transition",
-                            pathname === item.href && "bg-black text-white hover:bg-black"
+                            pathname === item.href &&
+                              "bg-black text-white hover:bg-black"
                           )}
                         >
-                          {/* Icons visible only on mobile */}
                           <Icon className="h-5 w-5 lg:hidden" />
                           {item.label}
                         </Link>
@@ -75,6 +81,17 @@ export default function Header() {
                   })}
               </nav>
             </div>
+
+            {/* Mobile Sign out */}
+            {user && (
+              <div className="border-t pt-4">
+                <SignOutButton redirectUrl="/">
+                  <button className="w-full py-3 text-center text-lg font-medium bg-red-600 text-white rounded-lg hover:bg-red-700 transition">
+                    Sign Out
+                  </button>
+                </SignOutButton>
+              </div>
+            )}
           </SheetContent>
         </Sheet>
 
@@ -105,19 +122,16 @@ export default function Header() {
 
       {/* Right Section */}
       <div className="flex items-center space-x-3">
-        <Button
-          variant="outline"
-          className="rounded-full px-4 hover:bg-zinc-100 transition"
-        >
-          Sign In
-        </Button>
-        <Button
-          variant="ghost"
-          size="icon"
-          className="rounded-full hover:bg-zinc-200 transition"
-        >
-          <UserRound className="h-5 w-5" />
-        </Button>
+        {user && (
+          <UserButton
+            appearance={{
+              elements: {
+                avatarBox: "h-10 w-10 rounded-full",
+              },
+            }}
+            afterSignOutUrl="/"
+          />
+        )}
       </div>
     </header>
   );

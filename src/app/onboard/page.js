@@ -1,9 +1,4 @@
-
-export default function OnBoard(){
-
-    return (
-        <div>
-            This is the Onboarding Page
-        </div>
-    )
+import OnBoard from "@/components/onBoard";
+export default function OnBoardPage() {
+  return <OnBoard />;
 }
