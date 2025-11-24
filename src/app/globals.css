@@ -26,3 +26,31 @@
 [data-state="closed"].animate-slideOut {
   animation: slideOut 0.3s ease-in forwards;
 }
+
+.indicator {
+  width: 50%;
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 9999px;
+  box-shadow: 0 4px 20px -5px rgba(0, 0, 0, 0.2);
+  transition: transform 0.35s ease;
+}
+
+[data-state="active"][value="employer"] ~ .indicator {
+  transform: translateX(100%);
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.3s ease;
+}
+
+/* Glass card */
+.glass-card {
+  background: rgba(255, 255, 255, 0.55);
+  backdrop-filter: blur(15px);
+  border: 1px solid rgba(255,255,255,0.4);
+}

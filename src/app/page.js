@@ -3,20 +3,16 @@ import { redirect } from "next/navigation";
 // basic flow for my app's main page
 // user is authenticated -> profile info is available ? onboarding complete : redirect to onboarding
 // user is not authenticated -> redirect to sign-in
-// profile 
+// profile
 export default async function Home() {
   const user = await currentUser();
   console.log("Current User:", user);
 
   const profileInfo = null; // Replace with actual profile info retrieval logic
-  if(user && !profileInfo?.id) {
-    redirect('/onboard');
+  if (user && !profileInfo?.id) {
+    redirect("/onboard");
   } else if (!user) {
-    redirect('/sign-in');
+    redirect("/sign-in");
   }
-  return (
-    <section>
-      Main Content
-    </section>
-  );
+  return <section>Main Content</section>;
 }

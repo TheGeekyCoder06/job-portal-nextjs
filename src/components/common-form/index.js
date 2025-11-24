@@ -124,9 +124,10 @@ export default function CommonForm({
       case "file":
         return (
           <div key={control.name} className="mb-5 w-full">
-            <Label className="block mb-2 text-sm font-semibold">
+            <Label className="block mb-2 text-sm font-semibold text-gray-700">
               {control.label}
             </Label>
+
             <Input
               type="file"
               id={control.name}
@@ -134,9 +135,78 @@ export default function CommonForm({
               className="w-full cursor-pointer"
               onChange={(e) => {
                 const file = e.target.files?.[0] || null;
+                updateField(control.name, file); // update local form state
                 handleFileChange && handleFileChange(control.name, file);
               }}
             />
+
+            {formData?.[control.name] && (
+              <div className="mt-3 flex items-center justify-between bg-zinc-100 px-3 py-2 rounded-md border">
+                <span className="text-sm text-zinc-700 truncate">
+                  {formData[control.name].name}
+                </span>
+
+                <button
+                  type="button"
+                  className="text-red-600 text-sm font-medium hover:underline"
+                  onClick={() => {
+                    // remove local form value
+                    updateField(control.name, null);
+                    handleFileChange && handleFileChange(control.name, null);
+
+                    // clear input value in DOM
+                    const input = document.getElementById(control.name);
+                    if (input) input.value = "";
+                  }}
+                >
+                  Remove
+                </button>
+              </div>
+            )}
+          </div>
+        );
+      case "file-only":
+        return (
+          <div key={control.name} className="mb-5 w-full">
+            <Label className="block mb-2 text-sm font-semibold text-gray-700">
+              {control.label}
+            </Label>
+
+            <Input
+              type="file"
+              id={control.name}
+              name={control.name}
+              className="w-full cursor-pointer"
+              onChange={(e) => {
+                const file = e.target.files?.[0] || null;
+                updateField(control.name, file);
+                handleFileChange && handleFileChange(control.name, file);
+              }}
+            />
+
+            {formData?.[control.name] && (
+              <div className="mt-3 flex items-center justify-between bg-zinc-100 px-3 py-2 rounded-md border">
+                <span className="text-sm text-zinc-700 truncate">
+                  {formData[control.name]?.name}
+                </span>
+
+                <button
+                  type="button"
+                  className="text-red-600 text-sm font-medium hover:underline"
+                  onClick={() => {
+                    // update form state
+                    updateField(control.name, null);
+                    handleFileChange && handleFileChange(control.name, null);
+
+                    // reset input dom value
+                    const input = document.getElementById(control.name);
+                    if (input) input.value = "";
+                  }}
+                >
+                  Remove
+                </button>
+              </div>
+            )}
           </div>
         );
 
