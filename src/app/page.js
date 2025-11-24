@@ -6,7 +6,7 @@ import { redirect } from "next/navigation";
 // profile
 export default async function Home() {
   const user = await currentUser();
-  console.log("Current User:", user);
+  console.log("Current User:", user?.id);
 
   const profileInfo = null; // Replace with actual profile info retrieval logic
   if (user && !profileInfo?.id) {

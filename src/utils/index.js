@@ -148,6 +148,7 @@ const initialRecruiterFormData = {
   position: "",
   companyWebsite: "",
   companyDescription: "",
+  isPremiumMember: false,
 };
 
 const initialCandidateFormData = {
@@ -164,6 +165,7 @@ const initialCandidateFormData = {
     githubProfile: "",
     location: "",
     resume: null,
+    isPremiumMember: false,
 };
 
 export {

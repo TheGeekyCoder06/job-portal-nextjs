@@ -69,7 +69,11 @@ export default function OnBoard() {
           {/* Candidate Onboarding */}
           <TabsContent value="candidate" className="mt-10 animate-fadeIn">
             <div className="bg-white rounded-2xl border border-zinc-200 shadow p-6">
-              <CommonForm formControls={candidateOnboardingFormControls} />
+              <CommonForm
+                formControls={candidateOnboardingFormControls}
+                formData={candidateFormData}
+                setFormData={setCandidateFormData}
+              />
               <Button
                 type="submit"
                 className="mt-6 w-full bg-blue-600 hover:bg-blue-700 text-white rounded-lg py-3 text-lg"
@@ -82,7 +86,12 @@ export default function OnBoard() {
           {/* Employer Onboarding */}
           <TabsContent value="employer" className="mt-10 animate-fadeIn">
             <div className="bg-white rounded-2xl border border-zinc-200 shadow p-6">
-              <CommonForm formControls={recruiterOnboardingFormControls} />
+              <CommonForm
+                formControls={recruiterOnboardingFormControls}
+                formData={recruiterFormData}
+                setFormData={setRecruiterFormData}
+              />
+
               <Button
                 type="submit"
                 className="mt-6 w-full bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg py-3 text-lg"
