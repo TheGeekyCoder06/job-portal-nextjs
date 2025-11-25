@@ -67,6 +67,7 @@ export default function CommonForm({
               className="w-full rounded-md border border-gray-300 p-2"
               value={formData?.[control.name] ?? ""}
               onChange={(e) => updateField(control.name, e.target.value)}
+              required={control.required}
             >
               <option value="" disabled>
                 {control.placeholder}
@@ -137,10 +138,15 @@ export default function CommonForm({
   }
 
   return (
-    <form className="w-full space-y-4">
+    <form action={action} className="w-full space-y-4">
       {formControls?.map((control) => renderField(control))}
-      <Button disabled={isButtonDisabled} type={buttonType || "submit"} className="w-full py-3 text-lg font-semibold">
-        {buttonText}
+
+      <Button
+        disabled={isButtonDisabled}
+        type={buttonType || "submit"}
+        className="w-full py-3 text-lg font-semibold"
+      >
+        {buttonText || "Submit"}
       </Button>
     </form>
   );

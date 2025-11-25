@@ -1,3 +1,4 @@
+import { fetchProfileAction } from "@/actions";
 import { currentUser } from "@clerk/nextjs/server";
 import { redirect } from "next/navigation";
 // basic flow for my app's main page
@@ -8,7 +9,7 @@ export default async function Home() {
   const user = await currentUser();
   console.log("Current User:", user?.id);
 
-  const profileInfo = null; // Replace with actual profile info retrieval logic
+  const profileInfo = await fetchProfileAction(user?.id); // Replace with actual profile info retrieval logic
   if (user && !profileInfo?.id) {
     redirect("/onboard");
   } else if (!user) {

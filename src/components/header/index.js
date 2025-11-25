@@ -21,7 +21,7 @@ import { Button } from "@/components/ui/button";
 import clsx from "clsx";
 import { UserButton, SignOutButton } from "@clerk/nextjs";
 
-export default function Header({ user }) {
+export default function Header({ user , profileInfo }) {
   const pathname = usePathname();
 
   const menuItems = [
@@ -29,6 +29,7 @@ export default function Header({ user }) {
     { label: "Login", href: "/sign-in", icon: LogIn, show: !user },
     { label: "Register", href: "/sign-up", icon: UserPlus, show: !user },
     { label: "Jobs", href: "/jobs", icon: Briefcase, show: !!user },
+    { label: "Activity", href: "/activity", icon: UserRound, show: profileInfo?.role !== "employer" },
     { label: "Membership", href: "/membership", icon: Crown, show: !!user },
     { label: "Account", href: "/account", icon: UserRound, show: !!user },
   ];
